@@ -18,25 +18,32 @@ public class Hud {
     wasDown = down;
     while (!clicks.isEmpty() && now - clicks.peek() > 1000) clicks.poll();
 
-    int y = 6;
-    if (Config.Mod.FPS.on) y = tag(c, mc.getCurrentFps() + " FPS", y);
-    if (Config.Mod.CPS.on) y = tag(c, clicks.size() + " CPS", y);
-    if (Config.Mod.COORDS.on) y = tag(c, "XYZ " + mc.player.getBlockX() + " "
-        + mc.player.getBlockY() + " " + mc.player.getBlockZ(), y);
+    if (Config.Mod.FPS.on) tag(c, Config.Mod.FPS, mc.getCurrentFps() + " FPS");
+    if (Config.Mod.CPS.on) tag(c, Config.Mod.CPS, clicks.size() + " CPS");
+    if (Config.Mod.COORDS.on) tag(c, Config.Mod.COORDS, "XYZ " + mc.player.getBlockX() + " "
+        + mc.player.getBlockY() + " " + mc.player.getBlockZ());
     if (Config.Mod.KEYS.on) {
+      var m = Config.Mod.KEYS;
+      place(c, m, 64, 64);
       var o = mc.options;
-      key(c, o.forwardKey, "W", 28, y, 20);
-      key(c, o.leftKey, "A", 6, y + 22, 20);
-      key(c, o.backKey, "S", 28, y + 22, 20);
-      key(c, o.rightKey, "D", 50, y + 22, 20);
-      key(c, o.jumpKey, "SPACE", 6, y + 44, 64);
+      key(c, o.forwardKey, "W", m.x + 22, m.y, 20);
+      key(c, o.leftKey, "A", m.x, m.y + 22, 20);
+      key(c, o.backKey, "S", m.x + 22, m.y + 22, 20);
+      key(c, o.rightKey, "D", m.x + 44, m.y + 22, 20);
+      key(c, o.jumpKey, "SPACE", m.x, m.y + 44, 64);
     }
   }
-  private static int tag(DrawContext c, String s, int y) {
+  private static void place(DrawContext c, Config.Mod m, int w, int h) {
+    m.w = w; m.h = h;
+    m.x = Math.max(0, Math.min(m.x, c.getScaledWindowWidth() - w));
+    m.y = Math.max(0, Math.min(m.y, c.getScaledWindowHeight() - h));
+  }
+  private static void tag(DrawContext c, Config.Mod m, String s) {
     var font = MinecraftClient.getInstance().textRenderer;
-    Ui.round(c, 6, y, font.getWidth(s) + 12, 16, 0x90101018);
-    c.drawText(font, s, 12, y + 4, 0xFFFFFFFF, true);
-    return y + 19;
+    place(c, m, font.getWidth(s) + 14, 16);
+    Ui.round(c, m.x, m.y, m.w, 16, 0x90101018);
+    c.fill(m.x, m.y + 3, m.x + 2, m.y + 13, 0xFF8B5CF6);
+    c.drawText(font, s, m.x + 8, m.y + 4, 0xFFFFFFFF, true);
   }
   private static void key(DrawContext c, KeyBinding k, String s, int x, int y, int w) {
     var font = MinecraftClient.getInstance().textRenderer;

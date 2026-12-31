@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class Nova implements ClientModInitializer {
   private boolean sprinting;
+  private int ticks;
   @Override public void onInitializeClient() {
     Config.load();
     var category = KeyBinding.Category.create(Identifier.of("novaclient", "main"));
@@ -18,6 +19,7 @@ public class Nova implements ClientModInitializer {
     HudElementRegistry.addLast(Identifier.of("novaclient", "hud"), Hud::render);
     ClientTickEvents.END_CLIENT_TICK.register(mc -> {
       while (menu.wasPressed()) mc.setScreen(new MenuScreen());
+      if (ticks++ % 20 == 0) mc.getWindow().setTitle("Nova Client V2");
       if (mc.player == null) return;
       if (Config.Mod.SPRINT.on) { mc.options.sprintKey.setPressed(true); sprinting = true; }
       else if (sprinting) { mc.options.sprintKey.setPressed(false); sprinting = false; }
