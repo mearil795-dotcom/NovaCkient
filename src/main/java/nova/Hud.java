@@ -4,6 +4,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.entity.EquipmentSlot;
 
 public class Hud {
   private static final ArrayDeque<Long> clicks = new ArrayDeque<>();
@@ -22,6 +23,25 @@ public class Hud {
     if (Config.Mod.CPS.on) tag(c, Config.Mod.CPS, clicks.size() + " CPS");
     if (Config.Mod.COORDS.on) tag(c, Config.Mod.COORDS, "XYZ " + mc.player.getBlockX() + " "
         + mc.player.getBlockY() + " " + mc.player.getBlockZ());
+    if (Config.Mod.PING.on && mc.getNetworkHandler() != null) {
+      var entry = mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());
+      if (entry != null) tag(c, Config.Mod.PING, entry.getLatency() + " ms");
+    }
+    if (Config.Mod.ARMOR.on) {
+      var m = Config.Mod.ARMOR;
+      place(c, m, 50, 74);
+      Ui.round(c, m.x, m.y, 50, 74, 0x90101018);
+      EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+      for (int i = 0; i < 4; i++) {
+        var item = mc.player.getEquippedStack(slots[i]);
+        if (item.isEmpty()) continue;
+        int iy = m.y + 2 + i * 18;
+        c.drawItem(item, m.x + 3, iy);
+        c.drawStackOverlay(mc.textRenderer, item, m.x + 3, iy);
+        if (item.isDamageable()) c.drawText(mc.textRenderer, "" + (item.getMaxDamage() - item.getDamage()),
+            m.x + 22, iy + 4, 0xFFFFFFFF, true);
+      }
+    }
     if (Config.Mod.KEYS.on) {
       var m = Config.Mod.KEYS;
       place(c, m, 64, 64);

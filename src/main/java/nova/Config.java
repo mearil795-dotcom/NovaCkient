@@ -6,7 +6,8 @@ import net.fabricmc.loader.api.FabricLoader;
 public class Config {
   public enum Mod {
     FPS("Paparan FPS", 6, 6), CPS("Kiraan CPS", 6, 25), KEYS("Keystrokes", 6, 66),
-    COORDS("Koordinat", 6, 44), SPRINT("Auto Sprint", -1, -1);
+    COORDS("Koordinat", 6, 44), SPRINT("Auto Sprint", -1, -1),
+    PING("Ping", 6, 134), ARMOR("Paparan Armor", 90, 6);
     public final String label; public boolean on = true;
     public final int dx, dy; public int x, y, w, h;
     Mod(String l, int px, int py) { label = l; dx = x = px; dy = y = py; }

@@ -5,7 +5,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
 public class MenuScreen extends Screen {
-  private static final int W = 200, ROW = 26;
+  private static final int W = 200, ROW = 24;
   private final Config.Mod[] mods = Config.Mod.values();
   private final float[] anim = new float[mods.length];
   private float open;
@@ -30,7 +30,7 @@ public class MenuScreen extends Screen {
     int x = left(), y = top() + Math.round((1 - open) * 24);
     Ui.round(c, x, y, W, 34 + (mods.length + 1) * ROW, 0xF0141420);
     c.fill(x + 12, y + 24, x + 12 + Math.round(open * (W - 24)), y + 25, 0xFF8B5CF6);
-    c.drawText(textRenderer, "NOVA CLIENT V2", x + 12, y + 12, 0xFFA78BFA, true);
+    c.drawText(textRenderer, "NOVA CLIENT V3", x + 12, y + 12, 0xFFA78BFA, true);
     for (int i = 0; i < mods.length; i++) {
       anim[i] += ((mods[i].on ? 1 : 0) - anim[i]) * ease;
       int ry = y + 30 + i * ROW;
